@@ -13,30 +13,19 @@ type trendList struct {
 	length size
 	head head
 	tail tail
-}
 
-type up struct {
-	length int
-	head head
-	tail tail
-}
-
-type down struct {
-	length int
-	head head
-	tail tail
-}
-
-type flat struct {
-	length int
-	head head
-	tail tail
 }
 
 type trend struct {
-	up up
-	down down
-	flat flat
+	length int
+	head head
+	tail tail
+}
+
+type trends struct {
+	up trend
+	down trend
+	flat trend
 }
 
 type node struct {
