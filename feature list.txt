@@ -1,0 +1,204 @@
+🧠 CORE IDEA (anchor this)
+
+A structure that stores values and lets the user analyse how they change over time
+
+Everything below must serve that.
+
+🧱 1. Core Operations (non-negotiable)
+➤ Insert(value)
+
+Adds a new value to the structure.
+
+What it does:
+
+appends to main list
+computes change from previous
+updates trend
+updates current trend length
+updates counts / groups
+➤ Size()
+
+Returns total number of values stored.
+
+Meaning:
+
+number of nodes (not number of trends)
+
+➤ IsEmpty()
+
+Returns whether structure has no elements.
+
+🔍 2. Basic Access / Traversal
+➤ GetAllValues()
+
+Returns all values in insertion order.
+
+Meaning:
+
+raw data, no analysis
+
+➤ Traverse()
+
+Iterates through entire list.
+
+Meaning:
+
+sequential access to full dataset
+
+⚡ 3. Trend-Based Queries (your core feature)
+➤ GetCurrentTrend()
+
+Returns:
+
+UP (+1)
+DOWN (-1)
+FLAT (0)
+
+Meaning:
+
+what is happening right now
+
+➤ GetCurrentTrendLength()
+
+Returns number of consecutive same-trend transitions at the end.
+
+Meaning:
+
+how long current behaviour has been continuing
+
+➤ GetTrendCounts()
+
+Returns:
+
+total UP count
+total DOWN count
+total FLAT count
+
+Meaning:
+
+overall behaviour distribution
+
+🔗 4. Trend-Specific Traversal (your uniqueness)
+➤ GetUpValues()
+
+Returns all values where trend was UP.
+
+➤ GetDownValues()
+
+Returns all values where trend was DOWN.
+
+➤ GetFlatValues()
+
+Returns all values where trend was FLAT.
+
+Meaning (for all above):
+
+filtered view of data based on behaviour
+
+🚨 5. Spike Handling
+➤ SetSpikeThreshold(value)
+
+Defines what counts as a spike.
+
+➤ GetSpikes()
+
+Returns values where change exceeded threshold.
+
+Meaning:
+
+detects sudden large changes
+
+➤ HasSpike()
+
+Returns true if any spike exists.
+
+📊 6. Analytical Queries (lightweight but useful)
+➤ GetLastValue()
+
+Returns most recently inserted value.
+
+➤ GetLastDiff()
+
+Returns last change amount.
+
+➤ GetAverageDiff() (optional)
+
+Returns average of all diffs.
+
+Meaning:
+
+general movement intensity
+
+➤ GetMaxDiff() (optional)
+
+Largest change observed.
+
+➤ GetMinDiff() (optional)
+
+Smallest (most negative) change observed.
+
+🧠 7. Behaviour Insights (where it gets interesting)
+➤ IsIncreasing()
+
+Returns true if current trend is UP.
+
+➤ IsDecreasing()
+
+Returns true if current trend is DOWN.
+
+➤ IsStable()
+
+Returns true if current trend is FLAT.
+
+➤ IsVolatile() (you define logic)
+
+Example meaning:
+
+frequent switching between trends
+
+🧩 8. Utility / Maintenance
+➤ Clear()
+
+Removes all data.
+
+➤ Clone() (optional)
+
+Returns a copy of the structure.
+
+⚠️ What I deliberately did NOT include
+
+Because you’ll be tempted:
+
+❌ random access (index-based)
+❌ sorting
+❌ BST-like searching
+❌ unnecessary complexity
+
+Those don’t match your structure’s purpose.
+
+🧠 Final mental model
+
+Your DS exposes:
+
+1. Raw data
+values
+size
+2. Real-time behaviour
+current trend
+current trend length
+3. Historical behaviour
+trend counts
+spikes
+filtered views
+🧨 Final reality check
+
+If you implement:
+
+insert correctly
+trend tracking correctly
+
+Everything else becomes trivial.
+
+If you mess those:
+
+every function becomes a lie
