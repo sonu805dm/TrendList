@@ -16,16 +16,16 @@ type trendList struct {
 	trend trends
 }
 
-type trend struct {
+type trendField struct {
 	length int
 	head head
 	tail tail
 }
 
 type trends struct {
-	up trend
-	down trend
-	flat trend
+	up trendField
+	down trendField
+	flat trendField
 }
 
 type specialProperty struct {
@@ -39,6 +39,25 @@ type node struct {
 	property specialProperty // 'trend' is -1 -> down, 0 -> flat and +1 -> up
 	next *node
 	tnext *node // 'tnext' reffers to the node that is imedeatly node of the trend
+}
+
+func newList() *trendList {
+	t := trendField {
+		length: 0,
+		head: nil,
+		tail: nil,
+	}
+
+	return &trendList{
+		length: 0,
+		head: nil,
+		tail: nil,
+		trend: trends{
+			up: t,
+			down: t,
+			flat: t,
+		},
+	}
 }
 
 var threshold int
