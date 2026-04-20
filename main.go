@@ -1,8 +1,8 @@
 package main
 
-import  (
-	"fmt"
+import (
 	"errors"
+	"fmt"
 )
 
 type head *node
@@ -69,6 +69,8 @@ func spike(data int) bool {
 	return false
 }
 
+var valueSlice []int // stores all the data as list
+
 // core operations
 func (l *trendList) insert(data int) {
 	node := node {
@@ -81,6 +83,8 @@ func (l *trendList) insert(data int) {
 		next: nil,
 		tnext: nil,
 	}
+
+	valueSlice = append(valueSlice, node.data)
 
 	if l.head == nil {
 		node.property.spike = spike(node.data)
@@ -110,36 +114,37 @@ func (l *trendList) insert(data int) {
 	}
 
 	// adgusting trend lists and trend chain
-	if node.property.trend == -1 {
-		if l.trend.down.head != nil {
-			l.trend.down.head = &node
-			l.trend.down.tail = &node
-			l.trend.down.length++
-		} else {
-			l.trend.down.tail.tnext = &node
-			l.trend.down.tail = &node
-			l.trend.down.length++
-		}
-	} else if node.property.trend == 0 {
-		if l.trend.flat.head != nil {
-			l.trend.flat.head = &node
-			l.trend.flat.tail = &node
-			l.trend.flat.length++
-		} else {
-			l.trend.flat.tail.tnext = &node
-			l.trend.flat.tail = &node
-			l.trend.flat.length++
-		}
-	} else {
-		if l.trend.up.head != nil {
-			l.trend.up.head = &node
-			l.trend.up.tail = &node
-			l.trend.up.length++
-		} else {
-			l.trend.up.tail.tnext = &node
-			l.trend.up.tail = &node
-			l.trend.up.length++
-		}
+	switch node.property.trend {
+		case -1:
+			if l.trend.down.head != nil {
+				l.trend.down.head = &node
+				l.trend.down.tail = &node
+				l.trend.down.length++
+			} else {
+				l.trend.down.tail.tnext = &node
+				l.trend.down.tail = &node
+				l.trend.down.length++
+			}
+		case 0:
+			if l.trend.flat.head != nil {
+				l.trend.flat.head = &node
+				l.trend.flat.tail = &node
+				l.trend.flat.length++
+			} else {
+				l.trend.flat.tail.tnext = &node
+				l.trend.flat.tail = &node
+				l.trend.flat.length++
+			}
+		default:
+			if l.trend.up.head != nil {
+				l.trend.up.head = &node
+				l.trend.up.tail = &node
+				l.trend.up.length++
+			} else {
+				l.trend.up.tail.tnext = &node
+				l.trend.up.tail = &node
+				l.trend.up.length++
+			}
 	}
 
 }
@@ -155,6 +160,29 @@ func (l *trendList) isEmpty() bool {
 
 	return false
 }
+
+// basic acess and  traversal methods
+func (l *trendList) getAllValues() []int {
+	return valueSlice
+}
+
+var idx = 1;
+func (l *trendList) traverse() int {
+	defer func ()  {
+		if r := recover(); r != nil {
+			fmt.Println(r)
+		}
+	} ()
+
+	if idx > int(l.length) {
+		panic(errors.New("NoMoreValueInList - Error"))
+	}
+
+	value := valueSlice[idx - 1]
+
+	return value
+}
+
 
 func main() {
 
