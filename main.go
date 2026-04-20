@@ -183,6 +183,10 @@ func (l *trendList) traverse() int {
 	return value
 }
 
+// utility and maintenance
+func (l *trendList) clear() {
+	l = nil
+}
 
 func main() {
 
