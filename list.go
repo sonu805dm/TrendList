@@ -1,4 +1,4 @@
-package main
+package list
 
 import (
 	"errors"
@@ -41,7 +41,7 @@ type node struct {
 	tnext *node // 'tnext' reffers to the node that is imedeatly node of the trend
 }
 
-func newList() *trendList {
+func NewList() *trendList {
 	t := trendField {
 		length: 0,
 		head: nil,
@@ -72,7 +72,7 @@ func spike(data int) bool {
 var valueSlice []int // stores all the data as list
 
 // core operations
-func (l *trendList) insert(data int) {
+func (l *trendList) Insert(data int) {
 	node := node {
 		data: data,
 		property: specialProperty{
@@ -149,11 +149,11 @@ func (l *trendList) insert(data int) {
 
 }
 
-func (l *trendList) size() length {
+func (l *trendList) Size() length {
 	return l.length
 }
 
-func (l *trendList) isEmpty() bool {
+func (l *trendList) IsEmpty() bool {
 	if l == nil {
 		return true
 	}
@@ -162,12 +162,12 @@ func (l *trendList) isEmpty() bool {
 }
 
 // basic acess and  traversal methods
-func (l *trendList) getAllValues() []int {
+func (l *trendList) GetAllValues() []int {
 	return valueSlice
 }
 
 var idx = 1;
-func (l *trendList) traverse() int {
+func (l *trendList) Traverse() int {
 	defer func ()  {
 		if r := recover(); r != nil {
 			fmt.Println(r)
@@ -184,10 +184,6 @@ func (l *trendList) traverse() int {
 }
 
 // utility and maintenance
-func (l *trendList) clear() {
+func (l *trendList) Clear() {
 	l = nil
-}
-
-func main() {
-
 }
