@@ -89,7 +89,7 @@ func (l *trendList) Insert(data int) {
 	if l.head == nil {
 		node.property.spike = spike(node.data)
 		l.head = &node
-		l.tail = l.tail
+		l.tail = tail(l.head)
 
 		l.length++
 	} else {
